@@ -1,0 +1,14 @@
+{
+  "incident_id": "netpulse-tls-20260719-002",
+  "service": "Portal institucional",
+  "status": "degraded",
+  "monitor_type": "tls",
+  "target": "https://portal.example.com",
+  "occurred_at": "2026-07-19T15:00:00-03:00",
+  "consecutive_failures": 1,
+  "tls_days_remaining": 5,
+  "tags": ["public"],
+  "metadata": {
+    "issuer": "Example CA"
+  }
+}

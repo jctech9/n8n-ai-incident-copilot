@@ -1,0 +1,16 @@
+{
+  "incident_id": "netpulse-api-20260719-001",
+  "service": "API pública",
+  "status": "recovered",
+  "monitor_type": "http",
+  "target": "https://api.example.com/health",
+  "occurred_at": "2026-07-19T14:42:00-03:00",
+  "consecutive_failures": 0,
+  "response_code": 200,
+  "latency_ms": 135,
+  "tags": ["production"],
+  "metadata": {
+    "region": "sa-east-1",
+    "monitor": "netpulse"
+  }
+}

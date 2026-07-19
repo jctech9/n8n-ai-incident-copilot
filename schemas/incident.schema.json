@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jctech9/n8n-ai-incident-copilot/schemas/incident.schema.json",
+  "title": "Incident",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "incident_id",
+    "service",
+    "status",
+    "monitor_type",
+    "target",
+    "occurred_at"
+  ],
+  "properties": {
+    "incident_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Za-z0-9._:-]+$"
+    },
+    "service": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "status": { "enum": ["down", "degraded", "recovered"] },
+    "monitor_type": {
+      "enum": ["http", "keyword", "json", "tcp", "dns", "tls", "other"]
+    },
+    "target": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "occurred_at": { "type": "string", "format": "date-time" },
+    "consecutive_failures": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "default": 1
+    },
+    "response_code": {
+      "type": ["integer", "null"],
+      "minimum": 100,
+      "maximum": 599
+    },
+    "latency_ms": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 3600000
+    },
+    "error": { "type": ["string", "null"], "maxLength": 2000 },
+    "tls_days_remaining": {
+      "type": ["integer", "null"],
+      "minimum": -3650,
+      "maximum": 3650
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 60 }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": {
+        "type": ["string", "integer", "number", "boolean", "null"]
+      }
+    }
+  }
+}

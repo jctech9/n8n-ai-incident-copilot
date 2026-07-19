@@ -1,0 +1,28 @@
+{
+  "incident_id": "netpulse-api-20260719-001",
+  "service": "API pública",
+  "status": "down",
+  "severity": "critical",
+  "summary": "API pública apresenta estado down; severidade critical calculada por regras locais.",
+  "evidence": [
+    "Monitor http reportou estado down.",
+    "Código HTTP observado: 503.",
+    "Latência observada: 1820 ms.",
+    "Falhas consecutivas: 3.",
+    "Erro reportado: Service Unavailable"
+  ],
+  "probable_causes": [
+    "Erro interno ou indisponibilidade temporária da aplicação de origem.",
+    "Dependência, banco de dados ou serviço upstream indisponível."
+  ],
+  "recommended_actions": [
+    "Repetir a verificação a partir de outra origem de rede.",
+    "Revisar logs do serviço no horário do incidente.",
+    "Verificar aplicação, proxy reverso e dependências upstream.",
+    "Escalar para uma pessoa responsável antes de qualquer correção automática."
+  ],
+  "confidence": 0.55,
+  "source": "fallback",
+  "model": null,
+  "analyzed_at": "2026-07-19T17:31:00Z"
+}
